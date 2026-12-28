@@ -1,0 +1,41 @@
+---
+const { site } = Astro.props;
+// The clipping path is defined only for this photo. A new CMS upload uses a soft frame.
+const cutout = site.photo === '/images/profile/sabbir-shuvo.jpg';
+---
+<div class:list={['hero-photo', { cutout }]}>
+  {cutout && <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00074074074 .0008583691)" d="
+          M235 1165 Q237 1088 266 1008 Q267 1004 264 998 Q253 978 286 945
+          Q281 921 299 901 L306 880 Q299 863 321 844 Q334 811 347 797 Q347 774 363 771
+          Q372 761 406 741 Q415 729 428 730 L457 723 Q465 722 484 719
+          C499 716 503 706 516 706 Q545 700 568 685 L592 677
+          C607 652 613 615 637 610 L636 551 C635 541 620 530 611 486
+          Q591 487 597 472 C588 448 584 386 611 397 L607 387 L608 372 L605 346
+          L598 342 L597 331 L593 339 L591 319 L596 302 L591 314 Q591 300 602 286
+          Q591 294 588 306 Q584 292 594 279 L589 283 L595 266 Q587 268 585 277
+          Q584 258 594 251 L585 254 Q586 240 600 236 L590 236 L602 230
+          L598 219 L611 226 L606 213 L612 216 Q613 202 632 198 L630 192 L656 182
+          Q661 155 708 145 L671 163 Q690 157 706 148 L723 141 Q738 129 764 135
+          L754 136 L783 139 L772 134 L795 135 L785 131 L820 140 L804 137
+          Q829 142 839 154 L834 147 Q866 143 883 170 L868 155 Q881 159 889 177
+          Q911 188 916 213 L917 206 Q926 222 918 238 L931 223 Q932 241 915 254
+          Q931 248 937 236 L930 257 L942 252 L930 266 Q941 261 948 265
+          Q937 265 927 279 L948 270 L944 277 L953 278 Q933 281 927 291
+          Q946 285 958 294 L930 291 L945 296 L923 300 L951 299 L932 306 L951 316
+          L935 311 L951 326 L928 315 L951 333 L944 331 L956 347 L939 340
+          L949 351 L936 347 L940 356 L925 350 L932 363 L925 358 L921 377 L919 368
+          Q918 391 898 408 L898 414 C915 410 916 433 915 451
+          Q914 478 895 499 Q892 514 872 502 Q865 524 853 544 Q847 555 846 598
+          Q862 598 866 609 Q878 630 896 663 Q911 665 928 675 L971 690
+          L1014 705 Q1030 707 1051 715 Q1068 712 1090 728 L1123 748
+          C1149 769 1168 855 1162 888 C1161 940 1176 1038 1117 1165Z"/>
+      </clipPath>
+    </defs>
+  </svg>}
+  <button class="snapshot" data-zoom aria-label={`Enlarge portrait of ${site.name}`} aria-haspopup="dialog" type="button" disabled>
+    <img src={site.photo} alt={`Portrait of ${site.name}`} width="1350" height="1165" fetchpriority="high" />
+  </button>
+</div>

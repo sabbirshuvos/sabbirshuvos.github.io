@@ -1,0 +1,20 @@
+---
+const { type } = Astro.props;
+---
+<svg class="keepsake" viewBox="0 0 88 74" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  {type === 'cup' ? <>
+    <path d="M27 16H13q0 18 20 20m28-20h14q0 18-20 20M40 44v9l-9 6h26l-9-6v-9M29 65h30"/>
+    <path d="M25 10h38q-1 35-19 35T25 10Z" fill="currentColor" fill-opacity=".12"/>
+    <path d="m44 18 2.6 5.2 5.8.8-4.2 4 1 5.6-5.2-2.7-5.2 2.7 1-5.6-4.2-4 5.8-.8Z" stroke-width="1.5"/>
+  </> : type === 'certificate' ? <>
+    <rect x="10" y="12" width="68" height="44" rx="5" fill="currentColor" fill-opacity=".08"/>
+    <path d="M22 24h40M22 32h23M22 45h13m19 7-3 15 9-5 8 5-2-15"/>
+    <circle cx="60" cy="44" r="10" fill="var(--pane)"/>
+    <path d="m56 44 3 3 5-6"/>
+  </> : <>
+    <path d="M60 21v-7q0-5-5-5H13q-5 0-5 5v30q0 5 5 5h9"/>
+    <rect x="22" y="21" width="57" height="42" rx="5" fill="currentColor" fill-opacity=".1"/>
+    <circle cx="61" cy="34" r="5"/>
+    <path d="m22 54 16-16 17 18m-6-6 8-7 20 17"/>
+  </>}
+</svg>

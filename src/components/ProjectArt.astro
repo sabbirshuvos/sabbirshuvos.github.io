@@ -1,0 +1,46 @@
+---
+import PersonalProjectArt from './PersonalProjectArt.astro';
+const { title } = Astro.props;
+const resort = /resort/i.test(title);
+const fitness = /fitness/i.test(title);
+---
+{['Moon', 'CyberSentinel', 'Stride Walk', 'Drishti'].includes(title) ?
+  <PersonalProjectArt title={title} /> :
+  <svg class:list={['illustration', { fitness }]} viewBox="0 0 400 254" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  {resort ? <>
+    <circle class="sun" cx="215" cy="115" r="76" fill="currentColor" stroke="none" />
+    <g stroke="none">
+      <path d="M-220 140Q-106 173 0 164Q67 104 158 174T400 149Q502 117 620 153V214H-220Z" fill="#c8d9c9"/>
+      <path d="M-220 173Q-127 148 0 180Q67 149 150 178T400 162Q493 179 620 155V196H-220Z" fill="#89b9a7"/>
+      <path fill="#a7d8db" d="M-220 189H620V380H-220z"/>
+      <path fill="#fffaf1" d="M3 66q16-13 31-7 17-21 48 7zm284 19q19-18 40-12 15-24 58 12z"/>
+    </g>
+    <path d="M59 189h284m-267 9h94m21 0h131M105 207h61m11 0h118M142 216h58m21 0h41"/>
+    <path fill="#ea8e5a" d="m100 139 48-35h123l39 35H100Z"/>
+    <path fill="#fff8e2" d="M109 139h192v50H109z"/>
+    <path fill="#fffaf0" d="M161 189v-75l44-36 44 36v75Z"/>
+    <path fill="#bf6949" d="m144 121 61-52 61 52h-14l-47-40-47 40Z"/>
+    <path stroke="none" fill="#87bac7" d="M180 141h50v48h-50zm-59 9h15v26h-15zm152 0h15v26h-15z"/>
+    <path d="M180 189v-48h50v48m-25 0v-48m-13 0v48m26-48v48m-48-59h70M147 139v50m114-50v50m-140-39h15v26h-15zm152 0h15v26h-15z"/>
+    <circle cx="205" cy="111" r="7"/>
+    <path d="M83 189q14-54 2-91"/><path fill="#448975" d="M58 114q1-25 27-16-19-20-37-5 18-2 37 5 4-26 24-25-17 12-24 25 20-16 40 5-21-6-40-5 18 7 18 30-8-22-18-30-16 4-27 16z"/><path d="M325 189q-7-34 5-59"/><path fill="#448975" d="M310 138q7-19 20-8-10-17-25-11 15-1 25 11 0-18 14-21-9 9-14 21 17-13 29 3-15-5-29-3 15 5 14 22-5-13-14-22-14 1-20 8Z"/>
+    <path d="M128 55q6-1 10 5 3-7 12-8m-3 18q6-1 10 4 2-5 9-7m118-4q5 0 9 5 4-6 12-6"/>
+  </> : fitness ? <>
+    <circle cx="200" cy="128" r="87" fill="#3a698d" stroke="none" opacity=".35"/>
+    <path stroke="#ffc743" d="M50 52h20m-10-10v20m280 126v18m-9-9h18M318 56h10m-5-5v10M62 182h12m-6-6v12"/>
+    <circle cx="200" cy="128" r="74" stroke="#93cbd4" opacity=".36"/>
+    <circle cx="200" cy="128" r="103" stroke-dasharray="1 7" opacity=".42"/>
+    <path stroke="#83d4cf" d="M24 131h24l9-13 12 29 17-53 14 37h39m122 0h37l11-26 15 52 13-38 8 12h32"/>
+    <g transform="rotate(12 200 127)">
+      <path fill="#42779a" d="m166 87 5-49q2-10 10-10h38q8 0 10 10l5 49m-68 81 5 49q2 10 10 10h38q8 0 10-10l5-49"/>
+      <rect fill="#0e213e" x="149" y="67" width="102" height="120" rx="26" stroke-width="3"/>
+      <rect x="156" y="74" width="88" height="106" rx="20" opacity=".5"/>
+      <path d="m251 97 5 1v16l-5 1m0 16h4v10h-4M186 50h28m-28 7h28m-16 144h4m-4 10h4"/>
+      <path class="sun" stroke-width="4" d="M200 94a33 33 0 1 1-25 12"/><path stroke="#81dcc6" stroke-width="4" d="M200 103a24 24 0 1 1-24 24"/>
+      <path d="M185 128h8l4-9 6 17 4-8h8" stroke-width="2.8"/>
+    </g>
+  </> : <>
+    <rect x="98" y="61" width="204" height="132" rx="12" />
+    <path d="M98 86h204m-185-12h1m10 0h1m10 0h1m40 45-22 20 22 20m40-40 22 20-22 20m-12-50-16 60" />
+  </>}
+</svg>}

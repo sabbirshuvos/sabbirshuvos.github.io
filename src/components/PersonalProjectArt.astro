@@ -1,0 +1,80 @@
+---
+const { title } = Astro.props;
+const theme = ({
+  Moon: 'lunar',
+  CyberSentinel: 'sentinel',
+  'Stride Walk': 'walk',
+  Drishti: 'drishti',
+} as Record<string,string>)[title];
+const waves = [3,8,12,6,16,27,17,7,5,17,11,6,18,35,48,28,17,8,14,30,23,9,5,12,23,15,6,10,4];
+const symbols = '.+:•*#'.split('');
+---
+<svg class:list={['illustration', theme]} viewBox="0 0 400 254" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  {theme === 'lunar' ? <>
+    <g stroke-width="1" opacity=".34">
+      <circle cx="200" cy="128" r="97" stroke-dasharray="2 7" />
+      <circle cx="200" cy="128" r="75" />
+      <ellipse cx="200" cy="128" rx="158" ry="35" transform="rotate(-21 200 128)" />
+    </g>
+    <path d="M203 61a67 67 0 1 0 63 83A56 56 0 0 1 203 61Z" fill="#b7adff" stroke="#eae1ff" stroke-width="2.6"/>
+    <path d="M203 61q-33 14-42 43c-16 56 56 99 105 40A56 56 0 0 1 203 61Z" stroke="none" fill="#f0e8ff"/>
+    <g fill="#ffdd88" stroke="none">
+      <path d="m252 55 4 15 14 4-14 4-4 15-4-15-14-4 14-4Z"/>
+      <circle cx="311" cy="61" r="3.5"/><circle cx="93" cy="179" r="5"/>
+    </g>
+    <path d="M51 82h12m-6-6v12m250 87h17m-8-8v17M114 51h10m-5-5v10M284 203h6m-3-3v6"/>
+    <g stroke-width="4.1" class="voice-lines">
+      {waves.map((h,i) => <path stroke={i >= 3 && i <= 10 ? '#6756c6' : i>10 && i<19 ? '#ffe49c':'#eeeaff'} d={`M${230+(i-14)*6.7} ${129-h/2}v${h}`} style={`--i:${i%7}`}/>)}
+    </g>
+  </> : theme === 'sentinel' ? <>
+    <g opacity=".32" stroke-width="1.15">
+      {[46,78,100].map(r=><circle cx="200" cy="127" r={r}/>)}
+      <circle cx="200" cy="127" r="110" stroke-dasharray="1 7" />
+      <path d="M200 12v230M81 127h238M125 52l150 150m-150 0L275 52" />
+    </g>
+    {[false,true].map(mirror=><g transform={mirror?'translate(400 0) scale(-1 1)':''}>
+      <path d="M150 104h-35L90 79H55m103 72h-38l-25 25H71m60-49H42" opacity=".78"/>
+      <g fill="#0b292c">
+        <circle cx="50" cy="79" r="4"/><circle cx="37" cy="127" r="4"/><circle cx="66" cy="176" r="4"/>
+      </g>
+    </g>)}
+    <path d="M200 45c18 15 44 24 69 27v48q0 55-69 90-69-35-69-90V72q42-6 69-27Z" fill="#135250" stroke="#9cf8d0" stroke-width="3"/>
+    <path d="M200 60q23 17 56 22v38q0 47-56 75-56-28-56-75V82q33-5 56-22Z" fill="#09272c"/>
+    <path d="M200 60q23 17 56 22v38q0 47-56 75Z" fill="#5fffc7" stroke="none" opacity=".08"/>
+    <path d="M182 117v-10a18 18 0 1 1 36 0v10" stroke="#f1ffeb" stroke-width="6"/>
+    <rect x="171" y="114" width="58" height="43" rx="8" fill="#ffdc7c" stroke="none"/>
+    <path d="M200 133v9" stroke="#102f34" stroke-width="5"/><circle cx="200" cy="132" r="5" fill="#102f34" stroke="none"/>
+    <g fill="#99ffdb" stroke="none"><circle cx="112" cy="101" r="4"/><circle cx="305" cy="176" r="4"/><circle cx="326" cy="127" r="4"/></g>
+  </> : theme === 'walk' ? <>
+    <g stroke="#a99044" opacity=".3" stroke-width="1.4">
+      {[0,1,2,3,4,5,6].map(i=><path transform={`translate(0 ${i*15})`} d="M-180 70Q-12-73 95 10T300 56Q404 10 540 55"/>)}
+    </g>
+    <path d="M-75 190q75 8 129-68t99-44c68 45-67 136 73 136 94 0 110-57 124-108" stroke="#ae642e" stroke-width="3.3" stroke-dasharray="5 9"/>
+    <path d="M349 111c-2-8-23-25-23-41a23 23 0 1 1 46 0c0 16-21 33-23 41Z" fill="#ed7144"/>
+    <circle cx="349" cy="70" r="8" fill="#fff7d8"/>
+    <circle cx="63" cy="112" r="9" fill="#fff7d8"/><circle cx="63" cy="112" r="3" fill="#14243a"/>
+    <g transform="rotate(12 200 140)" stroke-width="2.6">
+      <path d="M104 136 118 78q2-9 14-3c17 19 35 24 55 12l-3-21q18-2 28 14c13 22 42 48 91 54q20 4 20 23c-33 18-70 21-107 18l-111-12Z" fill="#fff8e6"/>
+      <path d="M107 137q26-42 63-25l54 30q-34 25-64 14Z" fill="#4b96b3"/>
+      <path d="M173 106q32 40 83 14l22 10q-62 36-91 9Z" fill="#f28450"/>
+      <path d="M105 132q47 5 78 17 82 24 141 1l4 18q-38 25-129 6l-91-9q-9-7-3-33Z" fill="#fffefa"/>
+      <path d="m211 84-16 9m27 1-15 10m27 0-13 10m-89 30 20 4m58 13 16 3m9 1 11 1m-136-55 23 2"/>
+    </g>
+    <path d="M56 169h22m-47-15h54m-10 31h33m-3 18h45"/>
+  </> : <>
+    <g fill="#f5a3b2" opacity=".35" font-size="10" stroke="none" font-family="monospace" text-anchor="middle">
+      {Array.from({length:13},(_,y)=>
+        <text x="200" y={27+y*17} letter-spacing="5">{Array.from({length:43},(_,x)=>symbols[(x*x+3*y+2*x*y+x*5+y*y)%6]).join('')}</text>
+      )}
+    </g>
+    <path d="M61 126q137-153 278 0-137 153-278 0Z" fill="#301a39" stroke="#ffbcab" stroke-width="3"/>
+    <path d="M95 99q102-108 210 0M126 179q74 64 148 0" stroke="#eb8f9d" stroke-width="1.3"/>
+    <circle cx="200" cy="126" r="61" fill="#ec8097" stroke="#ffd3ab"/>
+    <circle cx="200" cy="126" r="51" fill="#4f244a" stroke="#ffd3ab" stroke-dasharray="1 8"/>
+    {Array.from({length:36},(_,i)=><path d={i%2?'M200 81v8':'M200 81v12'} transform={`rotate(${i*10} 200 126)`} stroke="#fdaa91"/>)}
+    <circle cx="200" cy="126" r="29" fill="#21152b" stroke="#fbb2a4"/>
+    <path d="m213 89 5 18 18 5-18 5-5 18-5-18-18-5 18-5Z" fill="#ffe5c2" stroke="none"/>
+    <circle cx="184" cy="138" r="4" fill="#ffc3c9" stroke="none"/>
+    <path d="M51 62V44h18m262 0h18v18M51 190v18h18m262 0h18v-18" stroke="#ffe5c2" stroke-width="3"/>
+  </>}
+</svg>
