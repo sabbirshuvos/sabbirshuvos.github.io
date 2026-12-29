@@ -4,7 +4,22 @@ const { title } = Astro.props;
 const resort = /resort/i.test(title);
 const fitness = /fitness/i.test(title);
 ---
-{['Moon', 'CyberSentinel', 'Stride Walk', 'Drishti'].includes(title) ?
+{title === 'PhishSpot' ?
+  <svg class="illustration" viewBox="0 0 400 254" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="200" cy="127" r="106" fill="#f8bd43" stroke="none" />
+    <g transform="rotate(-9 182 128)">
+      <rect x="65" y="69" width="224" height="135" rx="15" fill="currentColor" />
+      <rect x="60" y="62" width="224" height="135" rx="15" fill="#fffaf1" />
+      <path d="M66 68l106 77 106-77M65 191l78-67m58 0 78 67" />
+    </g>
+    <path d="M292 165l44 45" stroke-width="23" />
+    <circle cx="258" cy="131" r="57" fill="#65bfae" />
+    <circle cx="258" cy="131" r="45" fill="#fffaf1" />
+    <path d="M258 100l29 51h-58z" fill="#ff8057" />
+    <path d="M258 118v12m0 10v1" stroke-width="5" />
+    <path d="M312 66l12-15m4 34 19-4M66 50V30M56 40h20" />
+  </svg> :
+['Moon', 'CyberSentinel', 'Stride Walk', 'Drishti'].includes(title) ?
   <PersonalProjectArt title={title} /> :
   <svg class:list={['illustration', { fitness }]} viewBox="0 0 400 254" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   {resort ? <>

@@ -214,6 +214,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
             <h3>{p.title}</h3>
             <ul class="tags">{p.tech.split(',').map(tech => <li>{tech.trim()}</li>)}</ul>
             <p>{p.summary}</p>
+            {p.demo && <a class="repo" href={p.demo}>Live demo <Icon name="upRight" /></a>}
             {p.repo && <a class="repo" href={p.repo}><Icon name="github" /> {/resort/i.test(p.title) ? "View web version on GitHub" : "View on GitHub"} <Icon name="upRight" /></a>}
           </div>
           <details class="project-info">

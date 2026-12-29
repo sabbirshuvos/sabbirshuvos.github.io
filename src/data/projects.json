@@ -248,6 +248,43 @@
       ],
       "screenshots": [],
       "repo": ""
+    },
+    {
+      "title": "PhishSpot",
+      "kind": "Phishing detection & awareness",
+      "tech": "JavaScript, TF-IDF, Tesseract.js, Whisper Tiny",
+      "summary": "A Banglish message asks for an OTP to release a scholarship payment. PhishSpot highlights the warning signs and explains what to check before replying.",
+      "contribution": "I combined TF-IDF text matching with rules for scams in Bangla and Banglish. I built a URL checker that shows the destination host without opening the link, and connected screenshot, QR and audio analysis to the same review process.",
+      "features": [
+        {
+          "group": "Scan in the browser",
+          "items": [
+            "Extract text from screenshots with Tesseract.js and decode QR codes with jsQR.",
+            "Transcribe short recordings with Whisper Tiny and review the text before scanning."
+          ]
+        },
+        {
+          "group": "Learn the warning signs",
+          "items": [
+            "See why a request received one of three warning levels.",
+            "Practice spotting phishing in 24 fictional messages and track accuracy."
+          ]
+        }
+      ],
+      "workflow": [
+        {
+          "lane": "Check a suspicious message",
+          "steps": [
+            "Choose a sample or paste a message",
+            "Remove personal details",
+            "Scan for scams",
+            "Review the reasons and next steps"
+          ]
+        }
+      ],
+      "screenshots": [],
+      "demo": "https://sabbirshuvos.github.io/phishspot/",
+      "repo": "https://github.com/sabbirshuvos/phishspot"
     }
   ]
 }
