@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberSentinel · শুভর বাংলা গাইড</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151617;color:#f7f7f4;font:17px/1.8 "Nirmala UI","Noto Sans Bengali",sans-serif}main{max-width:920px;padding:22px 18px 70px;margin:auto}header,section,details{background:#1e2022;border:1px solid #37383a;border-radius:10px;padding:24px 30px;margin-bottom:16px}header{background:#191b1d;border-top:4px solid #ffcf42;padding:38px 30px}h1,h2,p{margin:0 0 12px}header h1{font:700 clamp(28px,5vw,46px)/1.4 "Segoe UI",sans-serif;letter-spacing:-1px}h2{font-size:23px}h1 span,small,summary,a{color:#ffcf42}small{font:700 12px/1.6 "Segoe UI",sans-serif;letter-spacing:1.6px}p,li{color:#d4d6d7}li+li{margin-top:12px}li::marker{color:#ffcf42;font-weight:bold}li b,p b,td b{color:#fff}ol,ul{padding-left:24px}code{font:15px/1.65 Consolas,monospace;background:#303336;color:#faf1d2;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#151617;padding:14px;border-radius:9px}pre code{background:none}aside{border-left:3px solid #f3ce62;background:#26281f;padding:12px 16px;border-radius:4px;color:#feebb2}td{padding:12px 8px;border-bottom:1px solid #36383b;vertical-align:top}td:first-child{color:#ffcf42;font-weight:bold;width:26%}table{width:100%;border-collapse:collapse}summary{cursor:pointer;font-weight:bold}details p{margin:14px 0 0}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}a{text-underline-offset:4px}footer{text-align:center;font-size:14px;color:#adb0b5}@media(max-width:580px){section,header,details{padding:18px}body{font-size:16px}main{padding:12px}td{padding:8px 5px}}@media print{body,header,section,aside,code,pre,details{background:white!important;color:black}*{color:black!important}details{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body><main>
+<header><small>WINDOWS 11 &nbsp; / &nbsp; GETTING STARTED</small>
+<h1>Cyber<span>Sentinel</span></h1>
+<p>শুভ, প্রথমে ডেমোতে একটা ঘটনা তদন্ত করো। তারপর নিজের ল্যাপটপে একটি পরীক্ষার ফাইল বদলে দেখো কীভাবে অ্যাপ সেটা ধরে।</p>
+<nav><a href="#install">সেটআপ</a><a href="#lab">প্রথম পরীক্ষা</a><a href="#learn">কোড শেখা</a><a href="#github">GitHub</a><a href="#help">সমস্যা হলে</a></nav></header>
+<section><small>01 &nbsp; / &nbsp; DEMO</small><h2>ইনস্টল ছাড়াই অ্যাপটা দেখো</h2>
+<p>ZIP ফাইলের ওপর ডান ক্লিক করে <b>Extract All</b> দাও। ভেতরে <code>CyberSentinel</code> ফোল্ডার খুলে <code>docs</code> থেকে <code>demo.html</code> খুললেই ব্রাউজারে একটি নমুনা ড্যাশবোর্ড দেখবে।</p>
+<ol><li><b>Incidents → Simulate alert</b> চাপো। এই উদাহরণে আটবার ব্যর্থ হওয়ার পর একই অ্যাকাউন্টে লগইন সফল হয়েছে।</li>
+<li><b>Evidence</b> দেখো। অ্যাকাউন্ট, সময়, উৎস আর ব্যর্থতার সংখ্যা মিলিয়ে দেখবে। মালিক নিজেও ভুল পাসওয়ার্ড লিখে থাকতে পারে। তাই শুধু অ্যালার্ট দেখে কাউকে আক্রমণকারী ধরে নেবে না।</li>
+<li><b>Status → Reviewing</b> বেছে লিখো <code>Checking whether the owner signed in.</code> তারপর <b>Save decision</b> চাপো। নিচে ইতিহাস দেখবে।</li>
+<li>ধরো মালিক নিশ্চিত করলেন যে তিনিই লগইন করেছেন। এবার <b>Expected</b> বেছে কারণ লিখে সেভ করো। খোলা ঘটনার সংখ্যা এক কমবে।</li></ol>
+<p>এই আলাদা ডেমোতে সব তথ্য কাল্পনিক। রিফ্রেশ করলে সিদ্ধান্তগুলো মুছে যাবে। আসল অ্যাপের Demo মোডে তথ্য অ্যাপ বন্ধ করা পর্যন্ত থাকে।</p>
+</section>
+<section id="install"><small>02 &nbsp; / &nbsp; SETUP</small><h2>নিজের কম্পিউটারে চালাও</h2>
+<aside>পুরোনো ভার্সন চললে ট্রে থেকে <b>Quit monitoring</b> চাপো। নতুন ZIP আলাদা ফোল্ডারে খুলবে। আগের ডেটা ফোল্ডার মুছবে না।</aside>
+<ol><li>এক্সট্র্যাক্ট করা প্রজেক্টটা নিজের ইউজার ফোল্ডারের মধ্যে রাখো। উদাহরণ হিসেবে <code>%USERPROFILE%\Projects\CyberSentinel</code> ব্যবহার করতে পারো। ZIP-এর ভেতর থেকে চালাবে না।</li>
+<li>Moon-এর জন্য তোমার Python 3.12 সেটআপ করা ছিল। আছে কি না যাচাই করতে চাইলে PowerShell-এ <code>py -3.12 --version</code> লিখো। না থাকলে <a href="https://www.python.org/downloads/windows/">Python-এর অফিসিয়াল সাইট</a> থেকে 64-bit Python 3.12 অথবা 3.13 ইনস্টল করো।</li>
+<li>ইন্টারনেট চালু রেখে <b>Start-CyberSentinel.bat</b> ফাইলে ডাবল ক্লিক করো। প্রথমবার Python-এর আলাদা <code>.venv</code> তৈরি হবে এবং প্যাকেজ নামবে। পরে স্বাভাবিকভাবে চালাতে ইন্টারনেটের দরকার নেই। Node.js, MySQL, API key বা আলাদা সার্ভারের দরকার নেই।</li>
+<li>কালো উইন্ডো খোলা রাখো। Edge-এর আলাদা উইন্ডো অথবা ডিফল্ট ব্রাউজারে ড্যাশবোর্ড খুলবে। <b>This PC</b> নির্বাচিত থাকলে নিজের ডেটা দেখছ। উপরের <b>Demo</b> চাপলে নমুনা তথ্য দেখাবে। আসল মনিটর পেছনে চলতে থাকবে।</li>
+<li>শুধু ড্যাশবোর্ড বন্ধ করলে মনিটর চালু থাকতে পারে। আবার খুলতে সিস্টেম ট্রেতে শিল্ড আইকন থেকে <b>Open dashboard</b> চাপো। বন্ধ করতে <b>Quit monitoring</b> অথবা কালো উইন্ডোতে <b>Ctrl+C</b> চাপো। Windows চালু হলেই এটি নিজে থেকে চালু হয় না।</li></ol>
+<aside>প্রথমবার সাধারণ ইউজার হিসেবেই চালাও। Windows-এর সুরক্ষা বন্ধ করবে না। কালো উইন্ডোর ব্যক্তিগত লিংক, স্থানীয় ডেটাবেস, পাসওয়ার্ড বা ব্যক্তিগত লগ কাউকে পাঠাবে না।</aside></section>
+<section id="lab"><small>03 &nbsp; / &nbsp; HANDS-ON</small><h2>দুই মিনিটে আসল পরীক্ষা</h2>
+<ol><li><b>This PC → File integrity</b> খোলো। <b>Monitoring</b> লেখা এলে <b>Win + R</b> চেপে নিচের পথটি পেস্ট করে Enter দাও।
+<pre><code>%LOCALAPPDATA%\CyberSentinel\Playground</code></pre></li>
+<li>এই ফোল্ডারে নতুন <code>hello.txt</code> তৈরি করো। ৬–১০ সেকেন্ড অপেক্ষা করো। <b>File created</b> দেখবে।</li>
+<li>ফাইলের ভেতরে <code>Hello Shuvo</code> লিখে সেভ করো। কয়েক সেকেন্ড পর <b>File modified</b> খুলে আগের ও পরের SHA-256 দেখো। এটা ফাইলের বিষয়বস্তু থেকে গণনা করা মান। এক অক্ষর বদলালেও সাধারণত মান পাল্টাবে।</li>
+<li>এখন শুধু ওই পরীক্ষার ফাইলটি মুছে দেখো <b>File deleted</b> আসে কি না। নিজের পরীক্ষা বলে <b>Expected</b> নির্বাচন করে নোট লিখে রাখো। অ্যাপ নিজে তোমার ফাইল মুছবে না।</li>
+<li><b>Reports → Export PDF</b> চাপো। প্রতিদিন চালু থাকার সময় একবার স্বয়ংক্রিয় রিপোর্টও তৈরি হবে। প্রথমটির জন্য অন্তত এক মিনিট অপেক্ষা করো।</li></ol>
+<p>অন্য ফোল্ডার দেখতে চাইলে <b>File integrity</b>-এর ঘরে কম্পিউটারের একটি ছোট ফোল্ডারের পুরো পথ দিয়ে <b>Watch folder</b> চাপো। একবারে একটি ফোল্ডার দেখা হয়। নতুন ফোল্ডারের প্রাথমিক অবস্থা সংরক্ষণ করা হবে, আর পুরোনো ঘটনার ইতিহাস থাকবে। <b>Verify now</b> সব যোগ্য ফাইল আবার পরীক্ষা করে।</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; DASHBOARD</small><h2>কোন অপশনে কী দেখবে</h2>
+<table>
+<tr><td>Overview</td><td><b>Events</b> গ্রাফের প্রতিটি বারের মোট উচ্চতা থেকে ওই সময়ে কতটি ঘটনা ঘটেছে বুঝবে। ওপরের আলাদা রঙের অংশটি দেখায় তার মধ্যে কতটি সতর্কতা ছিল। <b>Alerts</b> বা <b>File events</b> চাপলে শুধু সেটার গ্রাফ দেখবে। বারের ওপর মাউস রাখলে সময় ও সংখ্যা দেখা যাবে।</td></tr>
+<tr><td>Open incidents</td><td>সব সময়ের <b>Open</b> আর <b>Reviewing</b> ঘটনা একসঙ্গে দেখায়। <b>Critical</b> চাপলে শুধু সেই মাত্রার অসমাপ্ত তদন্ত দেখবে।</td></tr>
+<tr><td>Ctrl + K</td><td>ঘটনার পুরো আইডি, ফাইলের নাম বা পেজের নাম দিয়ে খোঁজো। ডেমোতে <code>sync.ps1</code> লিখে <b>Enter</b> চাপো। বন্ধ করতে <b>Esc</b> চাপবে।</td></tr>
+<tr><td>Incident inbox</td><td>কোনো ঘটনার ওপর চাপলে পাশের প্যানেলে প্রমাণ খুলবে। <b>বাংলায় বুঝি</b> থেকে ব্যাখ্যা পড়ো। বেশি সারি দেখতে <b>View queue</b> এর পাশের আইকন চাপো। ওপরের চাঁদ আইকন চাপলে ডার্ক মোড চালু হবে।</td></tr>
+<tr><td>Incidents</td><td>কী হয়েছে, প্রমাণ কী, কী করা উচিত ও আগে কী সিদ্ধান্ত নিয়েছ। <b>Open</b> মানে দেখা বাকি। <b>Reviewing</b> মানে যাচাই চলছে। <b>Resolved</b> মানে ব্যবস্থা নেওয়া শেষ। <b>Expected</b> মানে স্বাভাবিক কাজ ছিল।</td></tr>
+<tr><td>Network</td><td>ডাউনলোড ও আপলোডের গতি, কোন প্রোগ্রামের TCP সংযোগ আছে। এখানে অন্যের নেটওয়ার্ক স্ক্যান করা হয় না।</td></tr>
+<tr><td>Sign-ins</td><td>Windows-এর রেকর্ড করা সফল ও ব্যর্থ লগইন। অনুমতি না থাকলে Limited দেখাতে পারে। এমন অবস্থায় কোনো অ্যালার্ট নেই মানেই সব লগইন নিরাপদ, এমন সিদ্ধান্ত নিও না।</td></tr>
+<tr><td>Behavior AI</td><td>প্রায় পাঁচ মিনিটের ৬০টি নমুনা নিয়ে স্বাভাবিক ব্যবহার শেখে। বেশি স্কোর মানে অন্য সময়ের তুলনায় ভিন্ন আচরণ। এটি হ্যাক হওয়ার শতকরা সম্ভাবনা নয়।</td></tr>
+<tr><td>Event log</td><td>তথ্য ও সতর্কতা খোঁজা যায়। প্রোগ্রাম শুরুর সাধারণ রেকর্ডও এখানে থাকবে।</td></tr>
+<tr><td>Settings</td><td>ডেস্কটপ নোটিফিকেশন, দৈনিক রিপোর্ট ও ঐচ্ছিক ইমেইল। প্রথমে ইমেইল বন্ধ রাখাই সহজ। High ও Critical ঘটনার জন্য ট্রে নোটিফিকেশন আসে।</td></tr></table>
+</section>
+<section id="learn"><small>05 &nbsp; / &nbsp; CODE WALKTHROUGH</small><h2>কোডটা যেভাবে বুঝবে</h2>
+<p><b>মনে রাখার নিয়ম</b> — দেখা → তুলনা → সতর্কতা → তদন্ত → রিপোর্ট।</p>
+<ol><li><code>run.py</code> ড্যাশবোর্ড, স্থানীয় সার্ভার ও ট্রে চালু করে।</li>
+<li><code>sentinel/files.py</code> প্রথমে ফাইলের অবস্থা মনে রাখে। আগের আর বর্তমান অবস্থার পার্থক্যই নতুন ঘটনার ভিত্তি। এভাবে মনে রাখা প্রথম অবস্থাকে baseline বলে।</li>
+<li><code>sentinel/signins.py</code> একই অ্যাকাউন্ট ও উৎসের ব্যর্থতা গুনে। পাঁচ মিনিটে পাঁচবার হলে Medium এবং পনেরোবার হলে High। অন্তত পাঁচবার ব্যর্থতার পর ওই সময়ের মধ্যে সফল হলে Critical।</li>
+<li><code>sentinel/network.py</code> আর <code>sentinel/behavior.py</code> একসঙ্গে পড়ো। প্রথমটি পরিমাপ করে। দ্বিতীয়টি সেই পরিমাপের সঙ্গে পুরোনো নমুনা তুলনা করে।</li>
+<li><code>sentinel/store.py</code> SQLite ডেটাবেসে তথ্য রাখে। <code>sentinel/web.py</code> অনুমোদিত অনুরোধে তথ্য দেয়। <code>static/pages.js</code> সেটা স্ক্রিনে দেখায়।</li>
+<li><code>sentinel/report.py</code> ব্যক্তিগত প্রমাণ বাদ রেখে ঘটনার সংক্ষিপ্ত PDF বানায়।</li></ol>
+<p>নিজে চেষ্টা করো। <code>Run-Tests.bat</code> চালাও। <code>tests/test_engine.py</code>-এ <code>test_create_edit_delete</code> পড়ে দেখো সফটওয়্যার কীভাবে নিজের ফল নিজেই যাচাই করে।</p>
+</section>
+<section id="github"><small>06 &nbsp; / &nbsp; GITHUB</small><h2>GitHub-এ সুন্দরভাবে রাখার ধাপ</h2>
+<ol><li><a href="https://github.com/new">GitHub → New repository</a> খোলো। নাম <code>CyberSentinel</code> রাখো। অন্যদের দেখাতে চাইলে Public বেছে নাও। README ও .gitignore আগে থেকেই আছে। GitHub-এ নতুন করে এগুলো যোগ করতে হবে না।</li>
+<li>এক্সট্র্যাক্ট করা ফোল্ডারে যেখানে <code>README.md</code> আছে, সেখানে ডান ক্লিক করে <b>Open in Terminal</b> বেছে নাও। Git থাকলে কমান্ডগুলো এক লাইন করে চালাও। প্রথমে কী যোগ হচ্ছে দেখে নাও।</li></ol>
+<pre><code>git init
+git add .
+git status --short</code></pre>
+<p><code>.venv</code>, ব্যক্তিগত ডেটাবেস, নিজের লগ বা কোনো পাসওয়ার্ড তালিকায় থাকা চলবে না। <code>docs/sample-briefing.pdf</code> শুধু কৃত্রিম উদাহরণ। নতুন খালি রিপোজিটরির জন্য নিচের কমান্ড দাও।</p>
+<pre><code>git commit -m "Build CyberSentinel local endpoint monitor"
+git branch -M main
+git remote add origin https://github.com/sabbirshuvos/CyberSentinel.git
+git push -u origin main</code></pre>
+<p>নিজের GitHub username বা repository নাম ভিন্ন হলে ঠিকানাটি বদলে নিও। আগে থেকেই ওই নামে প্রজেক্ট থাকলে তার ওপর জোর করে push করবে না। প্রথমবার ব্রাউজারে GitHub অনুমতি চাইতে পারে।</p>
+<p>প্রোফাইলে প্রজেক্টটি Pin করো। ডেমো ভিডিওতে শুধু নমুনা ডেটা ব্যবহার করবে। ১ মিনিটে ঘটনা খোলা, প্রমাণ দেখা, নোট লেখা ও PDF দেখানো যথেষ্ট।</p>
+</section>
+<section id="help"><small>07 &nbsp; / &nbsp; HELP</small><h2>সমস্যা হলে</h2>
+<p><b>Python not found</b> দেখলে আগে <code>py -3.12 --version</code> দেখো। Python চালু থাকলেও প্যাকেজ নামতে সমস্যা হলে ইন্টারনেট ঠিক করে আবার লঞ্চার চালাও।</p>
+<p><b>Dashboard না খুললে</b> কালো উইন্ডোতে লেখা পুরো private link নিজের ব্রাউজারে পেস্ট করো। একই লিংক পরেরবার কাজ করবে না।</p>
+<p><b>ফাইল ধরা না পড়লে</b> This PC-তে আছ কি না, ঠিক ফোল্ডার কি না, Skipped কত দেখাচ্ছে এবং ফাইল ৩২ MiB-এর মধ্যে কি না দেখো। Verify now চাপো।</p>
+<p><b>Windows sign-in দেখা না গেলে</b> অন্য ফিচারগুলো ব্যবহার করতে পারবে। লগ পড়ার অনুমতি এবং auditing আলাদা বিষয়। কোনো অনুমতি বা সিস্টেম সেটিং অ্যাপ নিজে বদলায় না।</p>
+<p><b>EXE দরকার হলে</b> স্বাভাবিক সংস্করণ চালিয়ে বন্ধ করো। পরে ঐচ্ছিক <code>Build-Windows.bat</code> ডাবল ক্লিক করলে নিজের কম্পিউটারে Windows build বানানোর চেষ্টা করবে। সফল হলে <code>dist\CyberSentinel</code> ফোল্ডারটি পুরোটা রাখবে। এই ধাপটি সাধারণ ব্যবহারের জন্য লাগবে না।</p>
+</section>
+<footer>CyberSentinel · Md. Sabbir Shuvo · sabbirshuvos</footer>
+</main></body></html>
