@@ -1,0 +1,27 @@
+{
+  "name": "autocare-workshop",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test assistant.test.mjs",
+    "pages": "node build.mjs --pages"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/noto-sans-bengali": "^6.0.1",
+    "chart.js": "^4.6.4",
+    "lucide-react": "^0.544.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^3.4.19"
+  },
+  "type": "module"
+}

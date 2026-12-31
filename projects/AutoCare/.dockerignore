@@ -1,0 +1,11 @@
+.git
+**/node_modules
+target
+data
+*.jar
+*.zip
+*.log
+.env*
+docs
+.idea
+.vscode

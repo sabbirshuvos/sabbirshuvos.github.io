@@ -1,0 +1,15 @@
+target/
+data/
+*.jar
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+*.local.properties
+*.iml
+.idea/
+.vscode/
+node_modules/
+.DS_Store
+Thumbs.db
