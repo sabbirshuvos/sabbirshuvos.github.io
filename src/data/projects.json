@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "title": "AutoCare",
+      "kind": "Vehicle service platform",
+      "tech": "Java, Spring Boot, React, MySQL",
+      "summary": "Car and bike owners can describe a problem in Bangla, Banglish or English, compare service prices and book a visit. They can then approve an estimate and track the repair through pickup.",
+      "contribution": "I built the service advisor and connected it to the booking form so owners can reuse their notes. When the advisor is unsure, owners can send the question to a mechanic. I also built separate dashboards for customers, mechanics, managers and admins.",
+      "features": [
+        {
+          "group": "For vehicle owners",
+          "items": [
+            "Answer follow-up questions to narrow down a service.",
+            "Choose a time and review parts and labour costs before approving the repair.",
+            "Follow progress with workshop photos and download a PDF invoice."
+          ]
+        },
+        {
+          "group": "For the workshop",
+          "items": [
+            "Assign a mechanic to a booking or a customer question.",
+            "Prepare estimates, update repair stages and record quality checks.",
+            "Track spare parts, staff shifts and expenses."
+          ]
+        }
+      ],
+      "workflow": [
+        {
+          "lane": "Try the browser demo",
+          "steps": [
+            "Book a visit as Customer",
+            "Assign the job as Manager",
+            "Send an estimate as Mechanic",
+            "Approve it as Customer"
+          ]
+        }
+      ],
+      "screenshots": [],
+      "repo": "https://github.com/sabbirshuvos/autocare",
+      "demo": "https://sabbirshuvos.github.io/autocare/"
+    },
+    {
       "title": "Moon",
       "kind": "Windows voice assistant",
       "tech": "Python, JavaScript, Gemini",
