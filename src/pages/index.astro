@@ -73,7 +73,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
 </head>
 
 <body id="top">
-<a class="skip" href="#about">Skip to profile</a>
+<a class="skip" href="#projects">Skip to projects</a>
 <div class="opener" aria-hidden="true" hidden>
   <small>Portfolio / {new Date().getFullYear()}</small>
   <strong>{site.brand}<span>.</span></strong>
@@ -197,6 +197,13 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
             <div class="project-body">
               {p.problem && <><h4>Problem</h4><p>{p.problem}</p></>}
               {p.challenge && <><h4>Challenge &amp; solution</h4><p>{p.challenge}</p></>}
+              {p.architecture?.length > 0 && <figure class="architecture">
+                <h4>System design</h4>
+                <ol aria-label={p.title+' system design'}>
+                  {p.architecture.map(node=><li>{node}</li>)}
+                </ol>
+                {p.designNote && <figcaption>{p.designNote}</figcaption>}
+              </figure>}
               <h4>My contribution</h4><p>{p.contribution}</p>
               <div class="groups">
                 {p.features.map(g => <div><h4>{g.group}</h4><ul>{g.items.map(x => <li>{x}</li>)}</ul></div>)}
@@ -256,7 +263,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
       <div class="center">
         <p class="eyebrow">Skills</p>
         <h2>Technologies I work with</h2>
-        <div class="skill-picker" aria-label="Find projects by technology">
+        <div class="skill-picker" role="group" aria-label="Find projects by technology">
           {Object.entries(brands).map(([label,d])=>{
             const query=label==='Git'||label==='GitHub'||label==='Maven'||label==='Astro' ? '' : label;
             return <a href={query?'#projects':'#activity'} data-skill={query||undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg>{label}</a>

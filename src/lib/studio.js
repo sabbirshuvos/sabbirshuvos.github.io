@@ -7,7 +7,7 @@ const recruiter = document.documentElement.classList.contains('recruiter')
 if(recruiter) one('[data-mode]').href = './'
 let category = recruiter ? 'featured' : 'all'
 const tokens = value => value.toLowerCase().split(/[^a-z0-9+#.]+/).filter(Boolean)
-const index = cards.map(card=>tokens(card.innerText+' '+card.textContent+' '+card.dataset.topics+' '+card.id))
+const index = cards.map(card=>tokens([...card.querySelectorAll('h3,p,.tags li,.groups li,.lane li,.project-header,.architecture li')].map(n=>n.textContent).join(' ')+' '+card.dataset.topics+' '+card.id))
 function filter(key=category,query=q.value) {
   category=key
   q.value=query
@@ -95,8 +95,13 @@ function submit(value){
   const s=input.toLowerCase().replace(/[?!]+$/,'')
   const words=tokens(s)
   const found=data.projects.filter(p=>s.includes(p.slug.replaceAll('-',' ')) || s.includes(p.slug.replaceAll('-','')) || s.includes(p.title.toLowerCase()))
-  const tech=data.projects.filter(p=>p.tech.split(',').some(t=>words.includes(t.trim().toLowerCase())||s.includes(t.trim().toLowerCase()+' ' )&&t.trim().includes(' '))||p.filters.some(f=>words.includes(f))||(/cyber|defensive/.test(s)&&p.filters.includes('security')))
+  const tech=data.projects.filter(p=>p.tech.split(',').some(t=>words.includes(t.trim().toLowerCase())||s.includes(t.trim().toLowerCase())&&t.trim().includes(' '))||p.filters.some(f=>words.includes(f)&&f!=='all')||(/cyber|defensive/.test(s)&&p.filters.includes('security')))
+  const focus=s.includes('java')&&words.includes('java')?'Java':null
   if(Object.hasOwn(topics,s)) topics[s]()
+  else if(!terminal&&/how many|number of/.test(s)&&/project/.test(s)) {
+    const list=tech.length?tech:data.projects
+    say('There are '+list.length+(focus?' Java':'')+' projects in this selection.',list.map(p=>[p.title,'#'+p.slug]))
+  }
   else if(found.length){
     const p=found.sort((a,b)=>b.slug.length-a.slug.length)[0]
     say(p.summary+'\n'+p.tech,[[p.title,'#'+p.slug]])
@@ -108,6 +113,7 @@ function submit(value){
   else if(/github|source code/.test(s))topics.github()
   else if(tech.length) say('These projects match your question.',tech.map(p=>[p.title,'#'+p.slug]))
   else if(/skill|stack|technolog|language|tool/.test(s))topics.skills()
+  else if(/featured|best|strongest/.test(s))say('Start with these three case studies.',data.projects.filter(p=>p.filters.includes('featured')).map(p=>[p.title,'#'+p.slug]))
   else if(/project|built|build|প্রজেক্ট/.test(s))topics.projects()
   else if(/who|about|name|hello|^hi$/.test(s))topics.about()
   else say('I only know the information on this page. Try a project name, skills or education.',[['Ask me directly','#contact']])

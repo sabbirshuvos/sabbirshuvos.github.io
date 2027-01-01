@@ -43,7 +43,13 @@
       "featured": true,
       "problem": "Customers often know the symptom but not the service to book.",
       "challenge": "A vague description can lead to the wrong service. The advisor asks a follow-up question or passes an editable note to the workshop. Customers approve the estimate separately.",
-      "status": "Browser demo"
+      "status": "Browser demo",
+      "architecture": [
+        "React workshop portal",
+        "Spring Boot services",
+        "MySQL records"
+      ],
+      "designNote": "The hosted demo uses sample records in the browser. The full application uses the server and database shown here."
     },
     {
       "title": "Smart Resort Management System",
@@ -105,7 +111,13 @@
       "problem": "Guests and staff need different views of the same reservation.",
       "challenge": "Availability depends on both check-in and check-out dates. The web version checks for overlapping stays and separates guest requests from staff approval.",
       "demo": "https://smart-resort-production.up.railway.app/",
-      "status": "Web demo"
+      "status": "Web demo",
+      "architecture": [
+        "Guest or staff portal",
+        "Spring Boot booking rules",
+        "MySQL reservations"
+      ],
+      "designNote": "Spring Security checks the user’s role before the service handles a reservation."
     },
     {
       "title": "PhishSpot",
@@ -148,7 +160,13 @@
       "featured": true,
       "problem": "Scams often mix familiar local payment terms with urgent instructions.",
       "challenge": "A keyword can appear in both a scam and a genuine warning. I paired text matching with explanations and practice cases so users can review the evidence.",
-      "status": "Browser app"
+      "status": "Browser app",
+      "architecture": [
+        "Text, image or audio",
+        "Local text matching",
+        "Warning signs"
+      ],
+      "designNote": "The browser extracts text and combines phrase rules with TF-IDF matching. Users can review the reasons before deciding what to do."
     },
     {
       "title": "CyberSentinel",
@@ -193,7 +211,13 @@
       "featured": false,
       "problem": "It is hard to investigate an alert when the relevant evidence is scattered across logs.",
       "challenge": "A dashboard alone loses the reasoning behind a decision. The case history keeps notes and status changes with the events that prompted them.",
-      "status": "Interactive demo"
+      "status": "Interactive demo",
+      "architecture": [
+        "Windows events",
+        "Python and SQLite",
+        "FastAPI dashboard"
+      ],
+      "designNote": "The local app stores events with the case notes. The web demo uses simulated events."
     },
     {
       "title": "Stride · Fitness Assistant",
@@ -242,7 +266,13 @@
       "featured": false,
       "problem": "Food, activity and sleep records are difficult to compare when kept separately.",
       "challenge": "The assistant needs to distinguish a habit summary from medical advice. The interface focuses on logged habits, personal goals and general guidance.",
-      "status": "Private source"
+      "status": "Private source",
+      "architecture": [
+        "Journal entries",
+        "Spring Boot and MySQL",
+        "Weekly summaries"
+      ],
+      "designNote": "The member dashboard combines logged meals, activity and sleep records for the selected period."
     },
     {
       "title": "Stride Walk",
@@ -286,7 +316,13 @@
       "featured": false,
       "problem": "A phone’s step sensor counts steps before and after each walk.",
       "challenge": "Session totals must exclude previous activity. The app records a starting value and saves the difference offline until the user can sync.",
-      "status": "Android app"
+      "status": "Android app",
+      "architecture": [
+        "Android step sensor",
+        "Offline walk record",
+        "Stride sync"
+      ],
+      "designNote": "The app stores each completed walk on the phone and lets the user choose when to sync."
     },
     {
       "title": "Moon",
@@ -330,7 +366,13 @@
       "featured": false,
       "problem": "Typing interrupts a study session, especially when switching between languages.",
       "challenge": "Short follow-up requests need context. Moon accepts the next command without requiring the wake phrase again and keeps a local reminder list.",
-      "status": "Windows app"
+      "status": "Windows app",
+      "architecture": [
+        "Speech or text",
+        "Python command handler",
+        "Windows task or reply"
+      ],
+      "designNote": "A wake phrase starts a voice request. The desktop assistant can set a local reminder or speak a reply."
     },
     {
       "title": "Drishti",
@@ -374,7 +416,13 @@
       "featured": false,
       "problem": "A static photo needs to stay recognizable when it is redrawn with moving text.",
       "challenge": "Drawing every glyph from scratch on each frame is expensive. A reusable glyph atlas maps brightness to characters while the canvas handles motion.",
-      "status": "Interactive demo"
+      "status": "Interactive demo",
+      "architecture": [
+        "Portrait pixels",
+        "Brightness and glyphs",
+        "Canvas animation"
+      ],
+      "designNote": "Each sampled brightness selects a character. The renderer reuses character shapes as the portrait moves."
     }
   ]
 }

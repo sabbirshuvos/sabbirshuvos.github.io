@@ -120,3 +120,14 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 }
 .recruiter .skill-picker{display:none}
 #project-count:empty{display:none}
+.architecture { container-type:inline-size }
+.architecture ol { display:flex; gap:1.2rem; list-style:none; padding:0; margin:.85rem 0 }
+.architecture li { flex:1; text-align:center; display:grid; place-items:center; padding:.85rem .45rem; position:relative; border:1px solid var(--edge); border-radius:.75rem; background:var(--layer); color:var(--ink); font-size:.85rem; line-height:1.35; font-weight:560 }
+.architecture li:first-child { background:color-mix(in srgb,var(--gold) 11%,var(--pane)); border-color:color-mix(in srgb,var(--gold) 40%,var(--line)) }
+.architecture li+li::before { content:'→'; color:var(--accent); width:1.2rem; position:absolute; top:50%; left:-1.24rem; transform:translateY(-50%) }
+.architecture figcaption { font-size:.9rem; color:var(--text); line-height:1.55 }
+@container (max-width:24rem) {
+  .architecture ol { flex-direction:column }
+  .architecture li { padding:.68rem }
+  .architecture li+li::before { content:'↓'; top:-.62rem; left:calc(50% - .6rem) }
+}

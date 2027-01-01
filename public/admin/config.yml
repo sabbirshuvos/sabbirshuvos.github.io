@@ -106,6 +106,12 @@ collections:
               - { name: demo, label: Live demo URL, required: false }
               - { name: featured, label: Featured project, widget: boolean, default: false, required: false }
               - { name: topics, label: Topics, required: false, hint: "Comma separated. Web, Security, Mobile, AI" }
+              - name: architecture
+                label: Architecture diagram
+                widget: list
+                required: false
+                field: { name: step, label: Component, widget: string }
+              - { name: designNote, label: Architecture note, widget: text, required: false }
               - { name: problem, label: Problem, widget: text, required: false }
               - { name: challenge, label: Engineering challenge and solution, widget: text, required: false }
               - { name: repo, label: GitHub link, required: false }
