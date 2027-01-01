@@ -1,7 +1,24 @@
-{"items":[
-{"category":"Programming languages","entries":"SQL (Intermediate). Java (Beginner). C (Beginner)."},
-{"category":"Databases","entries":"MySQL, used in academic project work."},
-{"category":"Development tools","entries":"NetBeans, used for Java development."},
-{"category":"Currently learning","entries":"Cybersecurity."},
-{"category":"Academic coursework","entries":"Object-Oriented Programming, Data Structures and Algorithms, Database Management Systems, Software Engineering, Computer Networks, Operating Systems, Computer Architecture."}
-]}
+{
+  "items": [
+    {
+      "category": "Backend & databases",
+      "entries": "Java, Spring Boot, SQL and MySQL. I work with relational schemas, booking rules, role permissions and database migrations."
+    },
+    {
+      "category": "Web development",
+      "entries": "React, JavaScript, Thymeleaf, HTML and CSS. I use Astro and Sveltia CMS for this portfolio."
+    },
+    {
+      "category": "Security projects",
+      "entries": "I use Python, FastAPI and SQLite to investigate simulated Windows events. I also build browser tools for reviewing suspicious messages."
+    },
+    {
+      "category": "Tools & testing",
+      "entries": "Git, GitHub, Maven, NetBeans, GitHub Actions and Railway. I write tests for service workflows and browser logic."
+    },
+    {
+      "category": "Coursework",
+      "entries": "C, object-oriented programming, algorithms, operating systems, computer networks and database management."
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 ---
 import '@fontsource-variable/geist';
 import '../styles/global.css';
+import '../styles/studio.css';
+import brands from '../data/brand-icons.json';
+import Studio from '../components/Studio.astro';
+import Activity from '../components/Activity.astro';
+import { formatProjects, videoId } from '../lib/catalog.mjs';
 import Portrait from '../components/Portrait.astro';
 import Keepsake from '../components/Keepsake.astro';
 import site from '../data/site.json';
@@ -20,24 +25,21 @@ const has = (data: {items?: unknown[]}) => Boolean(data.items?.length);
 const paras = site.about.split(/\n\s*\n/);
 const scenes = [
   { first: 'CSE', last: 'Student', label: site.location, text: site.headline },
-  { first: 'Java', last: '& SQL', label: 'Academic projects', text: 'I’ve built a resort management system with a team and a fitness assistant on my own.' },
-  { first: 'Cyber', last: 'Security', label: 'Currently learning', text: 'I’m studying cybersecurity fundamentals alongside my programming and database courses.' },
+  { first: 'Java', last: '& SQL', label: 'Backend development', text: 'I use Spring Boot and MySQL to manage bookings, estimates and staff permissions.' },
+  { first: 'Cyber', last: 'Security', label: 'Currently learning', text: 'I’m learning to investigate Windows events and explain the warning signs in suspicious messages.' },
 ];
-const categoryOf = (kind: string) => /academic/i.test(kind) ? 'academic' : 'personal';
-const filters = ['All', 'Personal', 'Academic'].map(label => ({
-  label,
-  key: label.toLowerCase(),
-  count: projects.items.filter(p => label === 'All' || categoryOf(p.kind) === label.toLowerCase()).length,
-})).filter(filter => filter.count > 0);
-const toolkit = [...new Set(projects.items.flatMap(p => p.tech.split(',').map(t => t.trim())))];
-const technologies = ['SQL', 'Java', 'C', ...toolkit.filter(t => !['SQL','Java','C'].includes(t)), 'Cybersecurity'];
-const nav = [
-  ['about','About'], ['skills','Skills'], ['projects','Projects'],
-  ['journey','Journey'], ['certifications','Certificates'], ['gallery','Gallery'],
-];
+const catalog = formatProjects(projects.items);
+const clip = videoId(site.videoUrl);
+const filters = ['All','Featured','Java','Web','Security','AI','Mobile','Personal','Academic']
+  .map(label=>({ label, key:label.toLowerCase(),count:catalog.filter(p=>p.filters.includes(label.toLowerCase())).length }))
+  .filter(f=>f.count);
+const nav = [['projects','Projects'], ['about','About'], ['skills','Skills'], ['activity','GitHub']];
 const otherLinks = [
-  ['education','Education'], ['experience','Experience'], ['learning','Learning'],
-  ['achievements','Achievements'], ...(site.cvFile ? [['cv','CV']] : []),
+  ['education','Education'], ['experience','Experience'], ['journey','Journey'], ['contact','Contact'], ['learning','Learning'],
+  ...(has(certifications)?[['certifications','Certificates']]:[]),
+  ...(has(achievements)?[['achievements','Achievements']]:[]),
+  ...(has(gallery)?[['gallery','Gallery']]:[]),
+  ...(clip?[['video','Video résumé']]:[]), ...(site.cvFile ? [['cv','CV']] : []),
 ];
 const skillIcon = (category: string) => {
   if (/programming/i.test(category)) return 'code';
@@ -59,7 +61,10 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
       if (localStorage.getItem('shuvo.theme') === 'paper') document.documentElement.dataset.theme = 'paper';
     } catch {}
   </script>
-  <title>{site.name} | Computer Science and Engineering Student</title>
+  <title>{site.name} | Java, Spring Boot &amp; Security Projects</title>
+  <link rel="canonical" href={Astro.site} />
+  <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  <script is:inline>if(new URLSearchParams(location.search).get('view')==='recruiter')document.documentElement.classList.add('recruiter')</script>
   <meta name="description" content={`${site.headline} ${site.intro}`} />
   <meta property="og:title" content={site.name} />
   <meta property="og:description" content={site.headline} />
@@ -85,6 +90,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
         <path class="moon" d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
       </svg>
     </button>
+    <a class="quick-mode" href="?view=recruiter" data-mode><span class="full-label">Recruiter view</span><span class="short-label">Full portfolio</span></a>
     <a class="btn contact-btn" href="#contact">Let’s talk <Icon name="upRight" /></a>
     <button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu" hidden>
       <span></span><span></span>
@@ -102,6 +108,15 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
 </header>
 
 <main>
+  <section class="wrap brief">
+    <p class="eyebrow">{site.available ? 'Open to internships' : site.location}</p>
+    <h2>{site.name}</h2><p>{site.intro} {site.degree} · {site.university} · {site.graduation} (expected)</p>
+    <div class="actions">
+      {site.cvFile && <a class="btn solid" href={site.cvFile}>View CV <Icon name="upRight" /></a>}
+      <a class="btn" href="#contact">Contact</a>
+      <a class="btn" href={site.github}>GitHub <Icon name="github" /></a>
+    </div>
+  </section>
   <section class="hero" aria-label="Introduction">
     <div class="stage" data-scene="0">
       <div class="spot" aria-hidden="true"></div>
@@ -114,9 +129,11 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
               <span>{scene.first}</span> <span>{scene.last}<b>.</b></span>
             </p>)}
           </div>
+          {site.available && <a class="availability" href="#contact"><i></i>Open to internships</a>}
           <div class="socials">
             {socials.map(([icon,label,href]) => <a href={href} aria-label={label} title={label}><Icon name={icon} /></a>)}
             {site.showEmail && site.email && <a href={`mailto:${site.email}`} aria-label="Email" title="Email"><Icon name="mail" /></a>}
+            <button type="button" class="ask-open" data-ask hidden><Icon name="terminal"/> Ask me</button>
           </div>
         </div>
         <div class="aside">
@@ -125,7 +142,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
             <p>{scene.text}</p>
           </div>)}
         </div>
-        <a class="explore" href="#about"><span><Icon name="down" /></span>Scroll to explore</a>
+        <a class="explore" href="#projects"><span><Icon name="down" /></span>Scroll to explore</a>
         <div class="steps" role="group" aria-label="Choose introduction" hidden>
           {scenes.map((s,i) => <button type="button" aria-pressed={i === 0} aria-label={`0${i+1} · Show ${s.first} ${s.last}`}>0{i+1}</button>)}
         </div>
@@ -137,6 +154,69 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
     </div>
   </section>
 
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects</h2>
+        <div class="lookup" hidden><label class="sr" for="find">Search projects and technologies</label>
+          <input type="search" id="find" placeholder="Search projects, tools or features" autocomplete="off" maxlength="90"/>
+          <button type="button" id="reset-projects">Reset</button>
+        </div>
+        {filters.length > 2 && <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+          {filters.map(({ key, label, count }) => (
+            <button type="button" data-filter={key} aria-pressed={key === 'all'} aria-controls="project-list">
+              {label} <span>{count}</span>
+            </button>
+          ))}
+        </div>}
+        <p role="status" class="meta" id="project-count"></p>
+      </div>
+      <div class="project-grid" id="project-list">
+      {catalog.map((p, index) => (
+        <article class="project" id={p.slug} data-topics={p.filters.join(" ")} data-featured={p.featured?"yes":"no"}>
+          <div class="project-header"><span class="serial">{p.featured ? '★ Featured' : 'Project ' + String(index + 1).padStart(2,'0')}</span>
+            <span>{p.kind}</span></div>
+          <div class="art">
+            {p.screenshots?.length
+              ? <img src={p.screenshots[0].image} alt={p.screenshots[0].caption} loading="lazy" />
+              : <ProjectArt title={p.title} />}
+          </div>
+          <div class="overview">
+            <div class="project-status" data-probe={p.demo||undefined}><i></i>{p.status||p.kind}<span></span></div>
+            <h3>{p.title}</h3>
+            <ul class="tags">{p.tech.split(',').map(tech => <li>{tech.trim()}</li>)}</ul>
+            <p>{p.summary}</p>
+            <div class="outbound">
+              {p.demo && <a class="repo demo-link" href={p.demo}>Live demo <Icon name="upRight" /></a>}
+              {p.repo && <a class="repo" href={p.repo}><Icon name="github" /> GitHub <Icon name="upRight" /></a>}
+            </div>
+          </div>
+          <details class="project-info">
+            <summary><span class="closed">View case study</span><span class="opened">Close case study</span><span class="sr"> for {p.title}</span><Icon name="plus" /></summary>
+            <div class="project-body">
+              {p.problem && <><h4>Problem</h4><p>{p.problem}</p></>}
+              {p.challenge && <><h4>Challenge &amp; solution</h4><p>{p.challenge}</p></>}
+              <h4>My contribution</h4><p>{p.contribution}</p>
+              <div class="groups">
+                {p.features.map(g => <div><h4>{g.group}</h4><ul>{g.items.map(x => <li>{x}</li>)}</ul></div>)}
+              </div>
+              <h4>Workflow</h4>
+              {p.workflow.map(w => <div class="lane"><strong>{w.lane}</strong><ol>{w.steps.map(x => <li>{x}</li>)}</ol></div>)}
+              {p.screenshots?.length > 0 && <>
+                <h4>Screenshots</h4>
+                <div class="shots">{p.screenshots.map(x => <figure>
+                  <a href={x.image} data-zoom aria-haspopup="dialog"><img src={x.image} alt={x.caption} loading="lazy" /></a>
+                  <figcaption>{x.caption}</figcaption>
+                </figure>)}</div>
+              </>}
+            </div>
+          </details>
+        </article>
+      ))}
+      </div>
+    </div>
+  </section>
   <div class="wrap">
     <div class="profile block" id="about">
       <div class="profile-pic">
@@ -176,70 +256,21 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
       <div class="center">
         <p class="eyebrow">Skills</p>
         <h2>Technologies I work with</h2>
-        <div class="tools" aria-hidden="true">{technologies.map(t => <span>{t}</span>)}</div>
+        <div class="skill-picker" aria-label="Find projects by technology">
+          {Object.entries(brands).map(([label,d])=>{
+            const query=label==='Git'||label==='GitHub'||label==='Maven'||label==='Astro' ? '' : label;
+            return <a href={query?'#projects':'#activity'} data-skill={query||undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg>{label}</a>
+          })}
+        </div>
       </div>
       <dl class="skill-list">{skills.items.map((s) => <div>
         <dt><Icon name={skillIcon(s.category)} />{s.category}</dt>
         <dd>{s.entries}</dd>
       </div>)}</dl>
-      <p class="note level-note">These levels reflect my own assessment of my coursework and project experience.</p>
+      <p class="note level-note">Choose a technology to see related projects or tools in use on GitHub.</p>
     </section>
 
   </div>
-  <section class="block" id="projects">
-    <div class="wrap">
-      <div class="center">
-        <p class="eyebrow">Selected work</p>
-        <h2>Projects</h2>
-        {filters.length > 2 && <div class="project-filters" role="group" aria-label="Filter projects" hidden>
-          {filters.map(({ key, label, count }) => (
-            <button type="button" data-filter={key} aria-pressed={key === 'all'} aria-controls="project-list">
-              {label} <span>{count}</span>
-            </button>
-          ))}
-        </div>}
-        <span class="sr" role="status" id="project-count"></span>
-      </div>
-      <div class="project-grid" id="project-list">
-      {projects.items.map((p, index) => (
-        <article class="project" data-category={categoryOf(p.kind)}>
-          <div class="project-header"><span class="serial">Project {String(index + 1).padStart(2,'0')}</span>
-            <span>{p.kind}</span></div>
-          <div class="art">
-            {p.screenshots?.length
-              ? <img src={p.screenshots[0].image} alt={p.screenshots[0].caption} loading="lazy" />
-              : <ProjectArt title={p.title} />}
-          </div>
-          <div class="overview">
-            <h3>{p.title}</h3>
-            <ul class="tags">{p.tech.split(',').map(tech => <li>{tech.trim()}</li>)}</ul>
-            <p>{p.summary}</p>
-            {p.demo && <a class="repo" href={p.demo}>Live demo <Icon name="upRight" /></a>}
-            {p.repo && <a class="repo" href={p.repo}><Icon name="github" /> {/resort/i.test(p.title) ? "View web version on GitHub" : "View on GitHub"} <Icon name="upRight" /></a>}
-          </div>
-          <details class="project-info">
-            <summary><span class="closed">View details</span><span class="opened">Hide details</span><span class="sr"> for {p.title}</span><Icon name="plus" /></summary>
-            <div class="project-body">
-              <h4>My contribution</h4><p>{p.contribution}</p>
-              <div class="groups">
-                {p.features.map(g => <div><h4>{g.group}</h4><ul>{g.items.map(x => <li>{x}</li>)}</ul></div>)}
-              </div>
-              <h4>Workflow</h4>
-              {p.workflow.map(w => <div class="lane"><strong>{w.lane}</strong><ol>{w.steps.map(x => <li>{x}</li>)}</ol></div>)}
-              {p.screenshots?.length > 0 && <>
-                <h4>Screenshots</h4>
-                <div class="shots">{p.screenshots.map(x => <figure>
-                  <a href={x.image} data-zoom aria-haspopup="dialog"><img src={x.image} alt={x.caption} loading="lazy" /></a>
-                  <figcaption>{x.caption}</figcaption>
-                </figure>)}</div>
-              </>}
-            </div>
-          </details>
-        </article>
-      ))}
-      </div>
-    </div>
-  </section>
   <div class="wrap">
     <section class="block split" id="experience">
       <h2>Work <em>experience</em></h2>
@@ -265,18 +296,19 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
         <ul>{learning.items.map(l => <li>{l}</li>)}</ul>
       </section>
     </div>
-    <div class="block collection">
-      <section id="certifications">
+    <Activity github={site.github}/>
+    <div class="block collection" hidden={![certifications,achievements,gallery].some(has)}>
+      <section id="certifications" hidden={!has(certifications)}>
         <div class="row-label"><Keepsake type="certificate" /><h2>Certificates &amp; courses</h2></div>
         {has(certifications) ? <ul>{certifications.items.map(c => <li><strong>{c.title}</strong>, {c.issuer} ({c.year}){c.link && <> <a href={c.link}>Verify</a></>}</li>)}</ul>
           : <p>I’ll share my course certificates here as I earn them.</p>}
       </section>
-      <section id="achievements">
+      <section id="achievements" hidden={!has(achievements)}>
         <div class="row-label"><Keepsake type="cup" /><h2>Achievements</h2></div>
         {has(achievements) ? <ol class="timeline">{achievements.items.map(a => <li><span class="meta">{a.year}</span><h3>{a.title}</h3><p>{a.text}</p></li>)}</ol>
           : <p>Awards and competition results will appear here.</p>}
       </section>
-      <section id="gallery">
+      <section id="gallery" hidden={!has(gallery)}>
         <div class="row-label"><Keepsake type="pictures" /><h2>Photo gallery</h2></div>
         {has(gallery) ? <div class="masonry">{gallery.items.map(g => <figure>
           <a href={g.src} data-zoom aria-haspopup="dialog"><img src={g.src} alt={g.caption} loading="lazy" /></a>
@@ -284,6 +316,9 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
         </figure>)}</div> : <p>My photos from campus events and workshops will go here.</p>}
       </section>
     </div>
+    {clip && <section class="block split" id="video"><h2>Video résumé</h2>
+      <iframe class="video" loading="lazy" title="Video résumé" allowfullscreen src={'https://www.youtube-nocookie.com/embed/'+clip}></iframe>
+    </section>}
     {site.cvFile && <section class="block cv" id="cv">
       <h2>Curriculum <em>vitae</em></h2>
       <div class="actions"><a class="btn" href={site.cvFile}>View CV <Icon name="upRight" /></a>
@@ -295,6 +330,14 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
     <div class="wrap">
       <div class="back-type" aria-hidden="true"></div>
       <div><h2>Let’s talk<b>.</b></h2><p><Icon name="pin" />{site.location}</p></div>
+      {site.showEmail && site.email && <form id="mail" data-address={site.email} hidden>
+        <label>Your name<input name="sender" required maxlength="80" autocomplete="name" /></label>
+        <label>Your email<input name="reply" type="email" required maxlength="150" autocomplete="email" /></label>
+        <label>Message<textarea name="body" rows="4" required maxlength="1200" placeholder="Tell me about the role or project."></textarea></label>
+        <div class="actions"><button class="btn solid">Open email app <Icon name="upRight"/></button>
+        <button class="btn" type="button" data-copy>Copy text</button></div>
+        <output>Review and send the draft in your email app.</output>
+      </form>}
       <div class="contact-links">
         {site.showEmail && site.email && <a href={`mailto:${site.email}`}><Icon name="mail" />{site.email}<Icon name="upRight" /></a>}
         {socials.map(([icon,label,href]) => <a href={href}><Icon name={icon} />{label}<Icon name="upRight" /></a>)}
@@ -307,6 +350,8 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
   <a href="#top">Back to top <Icon name="up" /></a>
 </div></footer>
 
+<Studio site={site} catalog={catalog} />
+<script>import '../lib/studio.js'</script>
 <dialog aria-label="Photo viewer" class="viewer">
   <form method="dialog"><button aria-label="Close photo" autofocus><Icon name="plus" /></button></form>
   <figure><img alt="" /><figcaption></figcaption></figure>
@@ -392,7 +437,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
   function measure() {
     const available = window.innerHeight - bar.offsetHeight;
     hero.classList.toggle('scrub', !reduced.matches && stage.offsetHeight <= available + 2);
-    distance = hero.offsetHeight - stage.offsetHeight;
+    distance = Math.max(0,hero.offsetHeight - stage.offsetHeight);
     if (!distance) stage.style.removeProperty('--progress');
     paint();
   }
@@ -410,7 +455,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
   measure();
 
   const opener = document.querySelector('.opener');
-  if (!reduced.matches && !location.hash && scrollY < 1) {
+  if (!root.classList.contains('recruiter') && !reduced.matches && !location.hash && scrollY < 1) {
     const count = opener.querySelector('.count');
     const fill = opener.querySelector('i');
     const start = performance.now();
@@ -420,7 +465,7 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
         opener.hidden = true;
         return;
       }
-      const fraction = Math.max(0, Math.min(1, (now - start) / 760));
+      const fraction = Math.max(0, Math.min(1, (now - start) / 440));
       count.textContent = Math.round(100 * fraction) + '%';
       fill.style.transform = 'scaleX(' + fraction + ')';
       if (fraction < 1) requestAnimationFrame(tick);
@@ -440,24 +485,6 @@ const socials = [['github','GitHub',site.github], ['linkedin','LinkedIn',site.li
       }
     }, {rootMargin: '0px 0px -4%'});
     document.querySelectorAll('.profile-pic, .bio, .center, .skill-list > div, .project, .split, .timeline li, .collection section, .cv, .contact .wrap').forEach(el => reveal.observe(el));
-  }
-
-  const filters = document.querySelector('.project-filters');
-  if (filters) {
-    const choices = filters.querySelectorAll('button');
-    const cards = document.querySelectorAll('#project-list article');
-    const status = document.getElementById('project-count');
-    filters.hidden = false;
-    choices.forEach(choice => choice.addEventListener('click', () => {
-      const key = choice.dataset.filter;
-      let count = 0;
-      choices.forEach(button => button.setAttribute('aria-pressed', String(choice === button)));
-      cards.forEach(card => {
-        card.hidden = key !== 'all' && card.dataset.category !== key;
-        if (!card.hidden) count++;
-      });
-      status.textContent = count + (key === 'all' ? '' : ' ' + key) + (count === 1 ? ' project' : ' projects');
-    }));
   }
 
   // The light follows a mouse within each card and never obstructs a link.

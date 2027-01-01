@@ -41,6 +41,8 @@ collections:
           - { name: email, label: Public email, required: false, hint: "Leave blank. Only shown if the switch below is on." }
           - { name: showEmail, label: Show email on the website, widget: boolean, default: false }
           - { name: photo, label: Profile photo, widget: image, media_folder: /public/images/profile, public_folder: /images/profile }
+          - { name: available, label: Open to internships, widget: boolean, required: false, default: false }
+          - { name: videoUrl, label: YouTube video resume URL, required: false, hint: "Leave blank to hide the player." }
           - { name: cvFile, label: CV file (PDF), widget: file, required: false, media_folder: /public/uploads/cv, public_folder: /uploads/cv }
       - name: education
         label: Education
@@ -99,6 +101,13 @@ collections:
                 fields:
                   - { name: image, label: Image, widget: image }
                   - { name: caption, label: Caption }
+              - { name: slug, label: Unique project URL ID, required: false, hint: "Use lowercase letters and hyphens. Keep published IDs unchanged." }
+              - { name: status, label: Project status, required: false }
+              - { name: demo, label: Live demo URL, required: false }
+              - { name: featured, label: Featured project, widget: boolean, default: false, required: false }
+              - { name: topics, label: Topics, required: false, hint: "Comma separated. Web, Security, Mobile, AI" }
+              - { name: problem, label: Problem, widget: text, required: false }
+              - { name: challenge, label: Engineering challenge and solution, widget: text, required: false }
               - { name: repo, label: GitHub link, required: false }
       - name: experience
         label: Experience

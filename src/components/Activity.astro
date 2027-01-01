@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+const {github}=Astro.props;
+---
+<section id="activity" class="block">
+  <div class="activity-head">
+    <div><p class="eyebrow"><Icon name="github"/> Public GitHub activity</p><h2>Recent work</h2></div>
+    <a class="btn" href={github}>GitHub profile <Icon name="upRight" /></a>
+  </div>
+  <div class="activity-panel">
+    <div id="statistics">
+      <img src="/activity.svg" alt="GitHub activity and public repository statistics" loading="lazy" width="900" height="205"/>
+      <p id="stats-caption">Source control with Git, builds with Maven and Astro, and tests with GitHub Actions.</p>
+    </div>
+    <div id="updates" aria-label="Recently updated repositories">
+      <a href="https://github.com/sabbirshuvos/autocare">AutoCare <Icon name="upRight" /></a>
+      <a href="https://github.com/sabbirshuvos/smart-resort-management-system">Smart Resort <Icon name="upRight" /></a>
+      <a href="https://github.com/sabbirshuvos/phishspot">PhishSpot <Icon name="upRight" /></a>
+    </div>
+  </div>
+</section>

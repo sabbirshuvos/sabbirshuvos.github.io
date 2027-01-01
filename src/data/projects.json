@@ -4,7 +4,7 @@
       "title": "AutoCare",
       "kind": "Vehicle service platform",
       "tech": "Java, Spring Boot, React, MySQL",
-      "summary": "Car and bike owners can describe a problem in Bangla, Banglish or English, compare service prices and book a visit. They can then approve an estimate and track the repair through pickup.",
+      "summary": "Describe a car or bike problem in Bangla, Banglish or English. Compare prices, book a visit and follow the repair through pickup.",
       "contribution": "I built the service advisor and connected it to the booking form so owners can reuse their notes. When the advisor is unsure, owners can send the question to a mechanic. I also built separate dashboards for customers, mechanics, managers and admins.",
       "features": [
         {
@@ -37,51 +37,124 @@
       ],
       "screenshots": [],
       "repo": "https://github.com/sabbirshuvos/autocare",
-      "demo": "https://sabbirshuvos.github.io/autocare/"
+      "demo": "https://sabbirshuvos.github.io/autocare/",
+      "slug": "autocare",
+      "topics": "Web, AI",
+      "featured": true,
+      "problem": "Customers often know the symptom but not the service to book.",
+      "challenge": "A vague description can lead to the wrong service. The advisor asks a follow-up question or passes an editable note to the workshop. Customers approve the estimate separately.",
+      "status": "Browser demo"
     },
     {
-      "title": "Moon",
-      "kind": "Windows voice assistant",
-      "tech": "Python, JavaScript, Gemini",
-      "summary": "I can say “Hello Moon, ajker kaj bolo” to hear my tasks for the day. Moon understands Bangla and Banglish, speaks reminders aloud and helps me control my Windows laptop.",
-      "contribution": "I built Moon around the way I switch between Bangla and English. I added a wake phrase, follow-up questions and a local reminder list so I can plan my day without typing.",
+      "title": "Smart Resort Management System",
+      "kind": "Team academic project",
+      "tech": "Java, Spring Boot, MySQL, Thymeleaf",
+      "summary": "Guests can check rooms by date and compare the full cost. Staff handle reservations, shifts and invoices from role-specific dashboards.",
       "features": [
         {
-          "group": "Voice and text",
+          "group": "Guest side",
           "items": [
-            "Ask a question by voice or type it in the desktop window.",
-            "Give a follow-up command without repeating the wake phrase.",
-            "Use Bengali speech for replies and reminders."
+            "Guest registration and login",
+            "Browse and view room details",
+            "Room booking",
+            "View booking bills and pay them",
+            "View food and diet-related room service information"
           ]
         },
         {
-          "group": "Daily tasks",
+          "group": "Admin side",
           "items": [
-            "Set timers and save notes, reminders and study routines.",
-            "Open desktop apps and control media playback.",
-            "Use saved contact nicknames for WhatsApp on Windows."
+            "Monitor guest registrations and login activity",
+            "Monitor employee accounts and login activity",
+            "Manage employee information and accounts",
+            "Change the administrator's own password, and manage or reset employee passwords",
+            "Assign and modify employee shifts, and adjust or cancel them when an employee has a scheduling problem or leave",
+            "Manage room-service and food-service employee assignments"
+          ]
+        }
+      ],
+      "contribution": "I contributed to the guest-facing functionality and the administrative section, particularly employee account management, password management, and shift assignment and scheduling. This was a team project, and I worked with my teammates throughout. The original Java and MySQL project used NetBeans. The web version uses Spring Boot and Thymeleaf.",
+      "workflow": [
+        {
+          "lane": "Guest",
+          "steps": [
+            "Register",
+            "Log in",
+            "Browse rooms",
+            "Book a room",
+            "View bill",
+            "Pay bill"
+          ]
+        },
+        {
+          "lane": "Admin",
+          "steps": [
+            "Log in",
+            "Monitor guests and employees",
+            "Manage employee accounts",
+            "Assign or adjust shifts",
+            "Assign service staff"
+          ]
+        }
+      ],
+      "screenshots": [],
+      "repo": "https://github.com/sabbirshuvos/smart-resort-management-system",
+      "slug": "resort",
+      "topics": "Web",
+      "featured": true,
+      "problem": "Guests and staff need different views of the same reservation.",
+      "challenge": "Availability depends on both check-in and check-out dates. The web version checks for overlapping stays and separates guest requests from staff approval.",
+      "demo": "https://smart-resort-production.up.railway.app/",
+      "status": "Web demo"
+    },
+    {
+      "title": "PhishSpot",
+      "kind": "Phishing detection & awareness",
+      "tech": "JavaScript, TF-IDF, Tesseract.js, Whisper Tiny",
+      "summary": "A message asks for a code to release a scholarship payment. PhishSpot highlights the warning signs and explains what to check in English or Bangla.",
+      "contribution": "I combined TF-IDF text matching with rules for scams in Bangla and Banglish. I built a URL checker that shows the destination host without opening the link, and connected screenshot, QR and audio analysis to the same review process.",
+      "features": [
+        {
+          "group": "Scan in the browser",
+          "items": [
+            "Extract text from screenshots with Tesseract.js and decode QR codes with jsQR.",
+            "Transcribe short recordings with Whisper Tiny and review the text before scanning."
+          ]
+        },
+        {
+          "group": "Learn the warning signs",
+          "items": [
+            "See why a request received one of three warning levels.",
+            "Practice spotting phishing in 24 fictional messages and track accuracy."
           ]
         }
       ],
       "workflow": [
         {
-          "lane": "A study reminder",
+          "lane": "Check a suspicious message",
           "steps": [
-            "Say “Hello Moon”",
-            "Set a reminder for 10 minutes",
-            "Keep Moon running",
-            "Hear the alert"
+            "Choose a sample or paste a message",
+            "Remove personal details",
+            "Scan for scams",
+            "Review the reasons and next steps"
           ]
         }
       ],
       "screenshots": [],
-      "repo": ""
+      "demo": "https://sabbirshuvos.github.io/phishspot/",
+      "repo": "https://github.com/sabbirshuvos/phishspot",
+      "slug": "phishspot",
+      "topics": "Security, AI, Web",
+      "featured": true,
+      "problem": "Scams often mix familiar local payment terms with urgent instructions.",
+      "challenge": "A keyword can appear in both a scam and a genuine warning. I paired text matching with explanations and practice cases so users can review the evidence.",
+      "status": "Browser app"
     },
     {
       "title": "CyberSentinel",
       "kind": "Windows security monitor",
       "tech": "Python, FastAPI, SQLite",
-      "summary": "CyberSentinel brings Windows sign-ins, file changes and active connections into one dashboard. I can open an alert, inspect the events behind it and record what I found.",
+      "summary": "Inspect Windows sign-ins, file changes and network connections. Open an alert, review the events and document a decision.",
       "contribution": "I built a local dashboard to practice investigating security alerts. I connected the event history to a review queue so each decision stays with its supporting evidence.",
       "features": [
         {
@@ -113,145 +186,20 @@
         }
       ],
       "screenshots": [],
-      "repo": "https://github.com/sabbirshuvos/sabbirshuvos.github.io/tree/main/projects/CyberSentinel",
-      "demo": "https://sabbirshuvos.github.io/cybersentinel/"
+      "repo": "https://github.com/sabbirshuvos/CyberSentinel",
+      "demo": "https://sabbirshuvos.github.io/cybersentinel/",
+      "slug": "cybersentinel",
+      "topics": "Security",
+      "featured": false,
+      "problem": "It is hard to investigate an alert when the relevant evidence is scattered across logs.",
+      "challenge": "A dashboard alone loses the reasoning behind a decision. The case history keeps notes and status changes with the events that prompted them.",
+      "status": "Interactive demo"
     },
     {
-      "title": "Stride Walk",
-      "kind": "Android companion app",
-      "tech": "Java, Android",
-      "summary": "A companion app for Stride that counts steps on a supported Android phone. It keeps recording with the screen locked and saves walks offline until the user chooses to sync.",
-      "contribution": "I built the Android app around the phone’s step counter. Each walk starts from its own sensor reading, so the app can separate that session from steps taken earlier in the day.",
-      "features": [
-        {
-          "group": "Walk tracking",
-          "items": [
-            "Check for a step sensor and request physical activity permission.",
-            "Keep a walk active with a foreground service.",
-            "Save progress on the device when the connection drops."
-          ]
-        },
-        {
-          "group": "Stride integration",
-          "items": [
-            "Review the completed session before sending it.",
-            "Sign in and sync saved walks to a compatible Stride server.",
-            "Keep pending sessions for a later retry."
-          ]
-        }
-      ],
-      "workflow": [
-        {
-          "lane": "Record a walk",
-          "steps": [
-            "Start a session",
-            "Walk",
-            "Finish and review",
-            "Sync to Stride"
-          ]
-        }
-      ],
-      "screenshots": [],
-      "repo": ""
-    },
-    {
-      "title": "Drishti",
-      "kind": "Creative coding",
-      "tech": "JavaScript, HTML Canvas",
-      "summary": "A portrait takes shape from thousands of moving characters. I explored the same idea in two browser animations, an ASCII study and a softer version called Glow.",
-      "contribution": "I mapped brightness to different characters and animated them across a canvas. I cached the shapes of the characters so the browser could reuse them on each frame.",
-      "features": [
-        {
-          "group": "Two visual treatments",
-          "items": [
-            "ASCII uses light and dark characters to reveal the details of a portrait.",
-            "Glow adds color and light to the moving character field."
-          ]
-        },
-        {
-          "group": "Playback",
-          "items": [
-            "Play, pause or jump to a point in the animation.",
-            "Use keyboard controls or switch to full screen.",
-            "Adapt the Glow layout to portrait and landscape screens."
-          ]
-        }
-      ],
-      "workflow": [
-        {
-          "lane": "Drawing a frame",
-          "steps": [
-            "Sample the image",
-            "Map tones to characters",
-            "Position each character",
-            "Draw the frame"
-          ]
-        }
-      ],
-      "screenshots": [],
-      "repo": "https://github.com/sabbirshuvos/sabbirshuvos.github.io/tree/main/public/drishti",
-      "demo": "https://sabbirshuvos.github.io/drishti/"
-    },
-    {
-      "title": "Smart Resort Management System",
-      "kind": "Team academic project",
-      "tech": "Java, MySQL, NetBeans",
-      "summary": "A Java-based resort management application designed to simplify guest services and internal resort operations. It provides separate functions for guests and administrators, covering room bookings, guest information, employee accounts, shifts and resort-related services.",
-      "features": [
-        {
-          "group": "Guest side",
-          "items": [
-            "Guest registration and login",
-            "Browse and view room details",
-            "Room booking",
-            "View booking bills and pay them",
-            "View food and diet-related room service information"
-          ]
-        },
-        {
-          "group": "Admin side",
-          "items": [
-            "Monitor guest registrations and login activity",
-            "Monitor employee accounts and login activity",
-            "Manage employee information and accounts",
-            "Change the administrator's own password, and manage or reset employee passwords",
-            "Assign and modify employee shifts, and adjust or cancel them when an employee has a scheduling problem or leave",
-            "Manage room-service and food-service employee assignments"
-          ]
-        }
-      ],
-      "contribution": "I contributed to the guest-facing functionality and the administrative section, particularly employee account management, password management, and shift assignment and scheduling. This was a team project, and I worked with my teammates throughout.",
-      "workflow": [
-        {
-          "lane": "Guest",
-          "steps": [
-            "Register",
-            "Log in",
-            "Browse rooms",
-            "Book a room",
-            "View bill",
-            "Pay bill"
-          ]
-        },
-        {
-          "lane": "Admin",
-          "steps": [
-            "Log in",
-            "Monitor guests and employees",
-            "Manage employee accounts",
-            "Assign or adjust shifts",
-            "Assign service staff"
-          ]
-        }
-      ],
-      "screenshots": [],
-      "repo": "https://github.com/sabbirshuvos/smart-resort-management-system"
-    },
-    {
-      "title": "Stride · AI-Based Personal Fitness Assistant",
+      "title": "Stride · Fitness Assistant",
       "kind": "Individual academic project",
       "tech": "Java, Spring Boot, MySQL",
-      "summary": "An AI-based personal fitness assistant that helps users monitor their daily lifestyle, food consumption, calorie intake, physical activities and general health-related information. Its feedback is general informational fitness and lifestyle guidance. It is not a medical diagnosis or treatment tool.",
+      "summary": "A personal fitness journal for meals, exercise, hydration and sleep. Daily summaries and weekly reports make it easier to notice changes over time.",
       "features": [
         {
           "group": "Features",
@@ -288,44 +236,145 @@
         }
       ],
       "screenshots": [],
-      "repo": ""
+      "repo": "",
+      "slug": "stride",
+      "topics": "Web, AI",
+      "featured": false,
+      "problem": "Food, activity and sleep records are difficult to compare when kept separately.",
+      "challenge": "The assistant needs to distinguish a habit summary from medical advice. The interface focuses on logged habits, personal goals and general guidance.",
+      "status": "Private source"
     },
     {
-      "title": "PhishSpot",
-      "kind": "Phishing detection & awareness",
-      "tech": "JavaScript, TF-IDF, Tesseract.js, Whisper Tiny",
-      "summary": "A Banglish message asks for an OTP to release a scholarship payment. PhishSpot highlights the warning signs and explains what to check before replying.",
-      "contribution": "I combined TF-IDF text matching with rules for scams in Bangla and Banglish. I built a URL checker that shows the destination host without opening the link, and connected screenshot, QR and audio analysis to the same review process.",
+      "title": "Stride Walk",
+      "kind": "Android companion app",
+      "tech": "Java, Android",
+      "summary": "Record a walk while the phone is locked, review the step count and sync the session to Stride when a connection returns.",
+      "contribution": "I built the Android app around the phone’s step counter. Each walk starts from its own sensor reading, so the app can separate that session from steps taken earlier in the day.",
       "features": [
         {
-          "group": "Scan in the browser",
+          "group": "Walk tracking",
           "items": [
-            "Extract text from screenshots with Tesseract.js and decode QR codes with jsQR.",
-            "Transcribe short recordings with Whisper Tiny and review the text before scanning."
+            "Check for a step sensor and request physical activity permission.",
+            "Keep a walk active with a foreground service.",
+            "Save progress on the device when the connection drops."
           ]
         },
         {
-          "group": "Learn the warning signs",
+          "group": "Stride integration",
           "items": [
-            "See why a request received one of three warning levels.",
-            "Practice spotting phishing in 24 fictional messages and track accuracy."
+            "Review the completed session before sending it.",
+            "Sign in and sync saved walks to a compatible Stride server.",
+            "Keep pending sessions for a later retry."
           ]
         }
       ],
       "workflow": [
         {
-          "lane": "Check a suspicious message",
+          "lane": "Record a walk",
           "steps": [
-            "Choose a sample or paste a message",
-            "Remove personal details",
-            "Scan for scams",
-            "Review the reasons and next steps"
+            "Start a session",
+            "Walk",
+            "Finish and review",
+            "Sync to Stride"
           ]
         }
       ],
       "screenshots": [],
-      "demo": "https://sabbirshuvos.github.io/phishspot/",
-      "repo": "https://github.com/sabbirshuvos/phishspot"
+      "repo": "",
+      "slug": "stride-walk",
+      "topics": "Mobile",
+      "featured": false,
+      "problem": "A phone’s step sensor counts steps before and after each walk.",
+      "challenge": "Session totals must exclude previous activity. The app records a starting value and saves the difference offline until the user can sync.",
+      "status": "Android app"
+    },
+    {
+      "title": "Moon",
+      "kind": "Windows voice assistant",
+      "tech": "Python, JavaScript, Gemini",
+      "summary": "A Windows assistant for switching between Bangla and English. Ask about today’s tasks, set reminders and control media by voice.",
+      "contribution": "I built Moon around the way I switch between Bangla and English. I added a wake phrase, follow-up questions and a local reminder list so I can plan my day without typing.",
+      "features": [
+        {
+          "group": "Voice and text",
+          "items": [
+            "Ask a question by voice or type it in the desktop window.",
+            "Give a follow-up command without repeating the wake phrase.",
+            "Use Bengali speech for replies and reminders."
+          ]
+        },
+        {
+          "group": "Daily tasks",
+          "items": [
+            "Set timers and save notes, reminders and study routines.",
+            "Open desktop apps and control media playback.",
+            "Use saved contact nicknames for WhatsApp on Windows."
+          ]
+        }
+      ],
+      "workflow": [
+        {
+          "lane": "A study reminder",
+          "steps": [
+            "Say “Hello Moon”",
+            "Set a reminder for 10 minutes",
+            "Keep Moon running",
+            "Hear the alert"
+          ]
+        }
+      ],
+      "screenshots": [],
+      "repo": "",
+      "slug": "moon",
+      "topics": "AI",
+      "featured": false,
+      "problem": "Typing interrupts a study session, especially when switching between languages.",
+      "challenge": "Short follow-up requests need context. Moon accepts the next command without requiring the wake phrase again and keeps a local reminder list.",
+      "status": "Windows app"
+    },
+    {
+      "title": "Drishti",
+      "kind": "Creative coding",
+      "tech": "JavaScript, HTML Canvas",
+      "summary": "A portrait made from thousands of moving characters. Switch between Glow and ASCII, pause the animation or try a local photo.",
+      "contribution": "I mapped brightness to different characters and animated them across a canvas. I cached the shapes of the characters so the browser could reuse them on each frame.",
+      "features": [
+        {
+          "group": "Two visual treatments",
+          "items": [
+            "ASCII uses light and dark characters to reveal the details of a portrait.",
+            "Glow adds color and light to the moving character field."
+          ]
+        },
+        {
+          "group": "Playback",
+          "items": [
+            "Play, pause or jump to a point in the animation.",
+            "Use keyboard controls or switch to full screen.",
+            "Adapt the Glow layout to portrait and landscape screens."
+          ]
+        }
+      ],
+      "workflow": [
+        {
+          "lane": "Drawing a frame",
+          "steps": [
+            "Sample the image",
+            "Map tones to characters",
+            "Position each character",
+            "Draw the frame"
+          ]
+        }
+      ],
+      "screenshots": [],
+      "repo": "https://github.com/sabbirshuvos/Drishti",
+      "demo": "https://sabbirshuvos.github.io/drishti/",
+      "slug": "drishti",
+      "topics": "Web",
+      "featured": false,
+      "problem": "A static photo needs to stay recognizable when it is redrawn with moving text.",
+      "challenge": "Drawing every glyph from scratch on each frame is expensive. A reusable glyph atlas maps brightness to characters while the canvas handles motion.",
+      "status": "Interactive demo"
     }
   ]
 }

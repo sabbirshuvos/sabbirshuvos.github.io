@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+const {site,catalog} = Astro.props;
+const info = {
+  name:site.name,intro:site.intro,degree:site.degree,school:site.university,year:site.graduation,
+  email:site.showEmail?site.email:'',github:site.github,cv:site.cvFile,available:site.available,
+  projects:catalog.map(({slug,title,tech,summary,filters})=>({slug,title,tech,summary,filters}))
+};
+---
+<dialog id="studio" aria-labelledby="studio-title" data-info={JSON.stringify(info)}>
+  <header><div><p class="eyebrow">Portfolio guide</p><h2 id="studio-title">Ask about my work</h2></div>
+    <form method="dialog"><button aria-label="Close guide"><Icon name="plus"/></button></form>
+  </header>
+  <div class="modes"><button aria-pressed="true" data-tool="ask">Ask me</button><button aria-pressed="false" data-tool="terminal"><Icon name="terminal"/> Terminal</button></div>
+  <div id="answers" role="log" aria-label="Conversation" aria-live="polite"></div>
+  <div id="suggestions"></div>
+  <form id="prompt"><input aria-label="Question or command" name="query" required autocomplete="off" maxlength="200" placeholder="What have you built with Java?" />
+    <button class="btn solid" aria-label="Submit question or command"><Icon name="up"/></button>
+  </form>
+  <small>Answers come from this portfolio. Questions stay in your browser.</small>
+</dialog>

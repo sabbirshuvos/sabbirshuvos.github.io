@@ -1,7 +1,29 @@
-{"items":[
-{"year":"2024","title":"Began my B.Sc. in CSE","text":"Started my Computer Science and Engineering degree at Daffodil International University."},
-{"year":"January 2025","title":"Joined JPLANT","text":"Began part-time work as a Senior Employee, Moderator and Mentor."},
-{"year":"Ongoing","title":"Programming and databases","text":"Building skills in Java, C, SQL and MySQL through coursework and two academic projects."},
-{"year":"Ongoing","title":"Cybersecurity","text":"Learning cybersecurity through courses and learning resources, as a developing interest."},
-{"year":"Now","title":"7th semester","text":"Continuing my degree, with graduation expected in 2028."}
-]}
+{
+  "items": [
+    {
+      "year": "2024",
+      "title": "Began my B.Sc. in CSE",
+      "text": "Started my Computer Science and Engineering degree at Daffodil International University."
+    },
+    {
+      "year": "January 2025",
+      "title": "Joined JPLANT",
+      "text": "Began part-time work as a Senior Employee, Moderator and Mentor."
+    },
+    {
+      "year": "2026",
+      "title": "From desktop to web",
+      "text": "Extended the resort project with Spring Boot and MySQL, then published the web demo on Railway."
+    },
+    {
+      "year": "2026",
+      "title": "Security projects",
+      "text": "Built PhishSpot for scam awareness and CyberSentinel for practicing incident review on Windows."
+    },
+    {
+      "year": "Now",
+      "title": "7th semester",
+      "text": "Continuing my degree, with graduation expected in 2028."
+    }
+  ]
+}

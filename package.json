@@ -1,1 +1,17 @@
-{"name":"sabbirshuvos-portfolio","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"@fontsource-variable/geist":"6.0.1","@sveltia/cms":"0.270.1","astro":"7.4.13"}}
+{
+  "name": "sabbirshuvos-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/activity.mjs && node scripts/check.mjs",
+    "preview": "astro preview",
+    "test": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "6.0.1",
+    "@sveltia/cms": "0.270.1",
+    "astro": "7.4.13"
+  }
+}
